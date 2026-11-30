@@ -1,17 +1,17 @@
 ---
-name: monitorar-ofertas
-description: Pesquisa fontes de promoções e cria ou ajusta um monitor contínuo de ofertas com alertas, filtros e confirmação. Use quando a pessoa quiser acompanhar um produto ou preço e ser avisada quando surgir uma oferta; não use para uma busca pontual de preço.
+name: deal-watcher
+description: Research deal sources and build or update a continuous product or price watcher with alerts, filtering, and acknowledgment. Use when someone wants ongoing deal notifications, not a one-time price lookup.
 ---
 
-# Monitorar ofertas
+# Monitor deals
 
-Transforme o pedido em um monitor que realmente rode no ambiente disponível. Defina com a pessoa apenas o que não puder inferir: produto e variações aceitas, condição de alerta, destino das mensagens e frequência. Respeite os valores e canais que ela já indicou.
+Turn the request into a watcher that actually runs in the available environment. Resolve only details that cannot be inferred: product and acceptable variants, alert condition, delivery channel, and check interval. Follow preferences already given by the user.
 
-1. Pesquise fontes atuais relevantes ao produto e à região. Confirme a atividade recente e teste o acesso programático de cada fonte antes de incluí-la. Uma página encontrada por busca não prova que o watcher conseguirá lê-la continuamente.
-2. Escolha uma forma de execução que atenda à rapidez pedida. Um processo local depende de o computador estar ligado e acordado; explique essa limitação. Para serviços de terceiros e espelhos de redes sociais, registre falhas e deixe clara a dependência.
-3. Implemente filtro do produto, deduplicação por ID de publicação, estado persistente e linha de base inicial para não alertar sobre posts antigos. Inclua preço, cupom, condição de pagamento e link quando a fonte os trouxer. Não apresente o valor anunciado como preço confirmado no carrinho.
-4. Configure a entrega escolhida e teste uma mensagem real. Guarde credenciais fora do código e do repositório. Para receber respostas via Telegram Bot API, use um bot dedicado ou uma integração que entregue essas respostas ao watcher; outro consumidor de `getUpdates` pode impedir o reconhecimento da resposta.
-5. Se pedidos, implemente lembretes até confirmação e mensagens periódicas de funcionamento. Confirme que a resposta encerra os lembretes e que ausência de ofertas não gera alertas falsos.
-6. Ative o agendamento, confira ao menos uma execução completa e entregue instruções para pausar ou desligar. Se a pessoa disser que comprou ou pedir para parar, desative o processo e a inicialização automática.
+1. Research current sources for the product and region. Confirm recent activity and test programmatic access before including a source. Search results alone do not prove that a watcher can read it continuously. Consider retailer alerts, deal communities, feeds, and relevant social channels; do not assume one platform dominates every market.
+2. Choose a runtime that meets the requested latency. A local process depends on the computer being awake and online. Disclose reliance on third-party feeds or social mirrors and record source failures.
+3. Filter for the actual product and variants; deduplicate by stable post or listing ID; persist state; and establish an initial baseline without alerting on old posts. Include price, coupon, payment condition, and purchase link when available. Treat advertised prices as unverified until checkout.
+4. Configure the chosen delivery channel and send a real test message. Keep credentials out of code and version control. For Telegram reply acknowledgment, use a dedicated bot or an integration that forwards replies; another `getUpdates` consumer can intercept them.
+5. If requested, add repeated alerts until acknowledgment and periodic no-deal status messages. Verify that a reply stops reminders and that no-deal periods do not produce false offers.
+6. Activate the schedule, verify a complete run, and provide stop instructions. If the user buys the item or asks to stop, disable both the running process and automatic startup.
 
-Para escolhas técnicas e erros observados no fluxo com Telegram, X e macOS, consulte [references/implementacao.md](references/implementacao.md) somente quando forem relevantes ao caso.
+For technical choices and observed pitfalls with Telegram, social feeds, and macOS, read [references/implementation.md](references/implementation.md) only when relevant.
