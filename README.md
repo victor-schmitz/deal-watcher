@@ -1,27 +1,27 @@
-# Monitorar Ofertas — skill para Codex
+# Deal Watcher — agent skill
 
-Skill em português para pesquisar fontes de promoções e montar um watcher de ofertas com alertas, deduplicação, lembretes e confirmação. Nasceu de um monitor de PS5 Slim que acompanhava perfis do X e canais do Telegram; a skill serve para outros produtos e destinos de alerta.
+An agent skill for researching deal sources and building a continuous product or price watcher with alerts, deduplication, reminders, and acknowledgment. It grew out of a PS5 Slim watcher that followed X accounts and Telegram channels, but supports other products, markets, and delivery methods.
 
-**Esta skill orienta o Codex a criar o monitor no ambiente da pessoa.** Ela não hospeda um serviço por conta própria nem vem com contas, tokens ou grupos fixos. Cada instalação exige pesquisa e configuração das fontes atuais.
+**The skill guides an agent to build a watcher in the user's environment.** It does not host a service or ship with accounts, tokens, or a fixed source list. Each setup requires current source research and configuration.
 
-## Instalar
+## Install
 
-Copie esta pasta `monitorar-ofertas` para `~/.codex/skills/monitorar-ofertas` ou instale-a a partir deste repositório com o gerenciador de skills da sua preferência. Reinicie a sessão do Codex se a skill não aparecer imediatamente.
+For agents that support `SKILL.md` skills, copy this repository to their skills directory and reload the agent. For agents without automatic skill discovery, provide [SKILL.md](SKILL.md) as task instructions and include [implementation notes](references/implementation.md) when the task needs them. Installation paths differ by agent.
 
-## Usar
+## Use
 
-Exemplos de pedido:
+Example requests:
 
-> Use $monitorar-ofertas para acompanhar PS5 Slim no Brasil. Avise no Telegram quando aparecer por até R$ 3.000, verificando a cada 5 minutos.
+> Use the deal-watcher skill to track PS5 Slim offers in Brazil. Alert me on Telegram below R$ 3,000, checking every five minutes.
 
-> Quero monitorar passagens Recife–São Paulo para junho. Envie um alerta por e-mail se cair abaixo de R$ 700.
+> Track flights from New York to Los Angeles for June. Email me when a round trip drops below $300.
 
-O Codex deverá pesquisar fontes acessíveis, implementar o monitor, testar a entrega e explicar os limites do ambiente escolhido. Para parar, peça para desligar o watcher; a skill orienta a desativar também o início automático.
+The agent should research accessible sources, implement the watcher, test delivery, and explain the limits of the chosen runtime. Ask the agent to stop the watcher when you are done; the skill includes disabling automatic startup.
 
-## Privacidade
+## Privacy
 
-Nunca publique tokens de bot, IDs de chat, logs de mensagens, capturas com credenciais ou arquivos de configuração pessoais. Se um token foi exposto, revogue-o no serviço de origem e configure o novo token no monitor.
+Never publish bot tokens, chat IDs, message logs, screenshots with credentials, or personal configuration files. If a token was exposed, revoke it at the provider and configure the replacement in the watcher.
 
-## Licença
+## License
 
-MIT. Consulte [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
